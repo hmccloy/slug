@@ -50,7 +50,7 @@ class ExtensionRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
         // If a PID is given via TypoScript configuration
         if($tableConf['pid']){
             $query->where(
-                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($tableConf['pid'], \PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($tableConf['pid'], \TYPO3\CMS\Core\Database\Connection::PARAM_INT))
             );
         }
 

@@ -193,12 +193,12 @@ class GenericMapper implements PersistedMappableAspectInterface, StaticMappableA
             ->where(
                 $queryBuilder->expr()->eq(
                 'object_name',
-                $queryBuilder->createNamedParameter($this->getbObjectName(), \PDO::PARAM_STR)
+                $queryBuilder->createNamedParameter($this->getbObjectName(), \TYPO3\CMS\Core\Database\Connection::PARAM_STR)
             ))
             ->andWhere(
                 $queryBuilder->expr()->eq(
                     'slug',
-                $queryBuilder->createNamedParameter($value, \PDO::PARAM_STR)
+                $queryBuilder->createNamedParameter($value, \TYPO3\CMS\Core\Database\Connection::PARAM_STR)
 
             ))
             ->execute()
@@ -218,11 +218,11 @@ class GenericMapper implements PersistedMappableAspectInterface, StaticMappableA
             ->where(
                 $queryBuilder->expr()->eq(
                     'object_name',
-                    $queryBuilder->createNamedParameter($this->getbObjectName(), \PDO::PARAM_STR)
+                    $queryBuilder->createNamedParameter($this->getbObjectName(), \TYPO3\CMS\Core\Database\Connection::PARAM_STR)
                 ))
             ->andWhere($queryBuilder->expr()->eq(
                 'object_id',
-                $queryBuilder->createNamedParameter($value, \PDO::PARAM_STR)
+                $queryBuilder->createNamedParameter($value, \TYPO3\CMS\Core\Database\Connection::PARAM_STR)
             ))
             ->execute()
             ->fetchAssociative();

@@ -8,11 +8,10 @@ $EM_CONF['slug'] = [
     'author_email' => 'info@simon-koehler.com',
     'company' => 'simon-koehler.com',
     'state' => 'beta',
-    'clearCacheOnLoad' => true,
     'version' => '4.0.0',
     'constraints' => [
         'depends' => [
-            'typo3' => '9.5.0-11.99.99',
+            'typo3' => '11.5.0-12.4.99',
         ],
         'conflicts' => [],
         'suggests' => [],

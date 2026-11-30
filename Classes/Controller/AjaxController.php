@@ -116,7 +116,7 @@ class AjaxController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController 
         $statement = $queryBuilder
             ->update('pages')
             ->where(
-                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($queryParams['uid'],\PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($queryParams['uid'],\TYPO3\CMS\Core\Database\Connection::PARAM_INT))
             )
             ->set('slug',$slug) // Function "createNamedParameter" is NOT needed here!
             ->execute();
@@ -149,7 +149,7 @@ class AjaxController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController 
         $statement = $queryBuilder
             ->update($table)
             ->where(
-                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid,\PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid,\TYPO3\CMS\Core\Database\Connection::PARAM_INT))
             )
             ->set($slugField,$slug) // Function "createNamedParameter" is NOT needed here!
             ->execute();
@@ -196,7 +196,7 @@ class AjaxController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController 
             ->select('*')
             ->from('pages')
             ->where(
-                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($queryParams['uid'],\PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($queryParams['uid'],\TYPO3\CMS\Core\Database\Connection::PARAM_INT))
             )
             ->execute();
         while ($row = $statement->fetch()) {
@@ -231,7 +231,7 @@ class AjaxController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController 
             ->select('*')
             ->from($table)
             ->where(
-                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($queryParams['uid'],\PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($queryParams['uid'],\TYPO3\CMS\Core\Database\Connection::PARAM_INT))
             )
             ->execute();
         while ($row = $statement->fetch()) {

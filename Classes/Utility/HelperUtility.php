@@ -83,7 +83,7 @@ class HelperUtility {
             ->select('*')
             ->from('pages')
             ->where(
-                $queryBuilder->expr()->eq('l10n_parent', $queryBuilder->createNamedParameter($uid, \PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('l10n_parent', $queryBuilder->createNamedParameter($uid, \TYPO3\CMS\Core\Database\Connection::PARAM_INT))
              )
             ->execute();
         $output = array();
@@ -105,7 +105,7 @@ class HelperUtility {
             ->select('*')
             ->from($table)
             ->where(
-                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid,\PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid,\TYPO3\CMS\Core\Database\Connection::PARAM_INT))
             )
             ->execute();
         $output = array();

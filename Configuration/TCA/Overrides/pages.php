@@ -1,5 +1,5 @@
 <?php
-if (!defined('TYPO3_MODE')) {
+if (!defined('TYPO3')) {
   die ('Access denied.');
 }
 
@@ -16,14 +16,6 @@ $fields = array(
     'config' => array(
         'type' => 'check',
         'renderType' => 'checkboxToggle',
-        'items' => [
-            [
-                0 => '',
-                1 => '',
-                'labelChecked' => 'Enabled',
-                'labelUnchecked' => 'Disabled',
-            ]
-        ],
     ),
   )
 );
